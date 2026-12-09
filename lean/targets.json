@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-175640-F06A-Explicit-three-qubit-counterexample-to-the-Shannon-branch-and-b",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Take full support $R=I_3$. For $d,x\\in\\mathbb F_2^3$, strictly upper-triangular binary $Q'$ and binary $c$, let $b_{Q',c,d}(x)=2^{-3/2}(-1)^{d\\cdot x+x^TQ'x}i^{\\sum_j c_jx_j}$, where $d\\cdot x$ and $x^TQ'x$ are computed in $\\mathbb F_2$ and the exponent of $i$ is the ordinary integer sum. For a normalized $\\psi$ put $p_{Q',c}(d)=|\\sum_x\\overline{b_{Q',c,d}(x)}\\psi(x)|^2$ and $q(d)=|\\sum_x b_{0,0,d}(x)\\,|\\psi(x)||^2$. The conjecture asserts $\\min_{Q',c}H(p_{Q',c})\\ge H(q)$ for every normalized state, with $H(r)=-\\sum r\\log r$ (natural log, $0\\log0=0$). Order strings as $000,\\dots,111$ (index $4x_0+2x_1+x_2$) and let $\\psi=\\frac1{\\sqrt8}(1,0,2,-1,1,0,0,1)$, which is normalized. Then $q=\\frac1{16}(9,1,1,1,1,1,1,1)$ and $p_{0,0}=\\frac14(1,1,0,0,0,1,0,1)$, so $H(p_{0,0})=\\log4<\\log16-\\frac98\\log3=H(q)$. Hence the conjectured inequality is false.",
+          "title": "Explicit three-qubit counterexample to the Shannon branch-and-bound conjecture",
+          "value": "Tarabunga, Frau, Haug, Tirrito and Piroli use a branch-and-bound pruning inequality to bound stabilizer entropies. The inequality compares the entropy of the outcome distribution in a stabilizer basis with that of the distribution obtained by replacing amplitudes with their absolute values. A Shannon ($\\alpha=1$) version would give a convenient pruning certificate, so it matters whether it is true.\n\nThe proof is a direct computation with Walsh transforms. For $\\psi$ the transform is $(4,4,0,0,0,4,0,-4)$ up to normalization, which gives the flat-looking distribution $p$ supported on four points. For $|\\psi|$ the transform is $(6,2,-2,2,2,2,-2,-2)$, which gives $q$. The gap $H(q)-H(p)=\\frac18\\log(2^{16}/3^9)$ is positive because $65536>19683$."
+        },
+        "zh": {
+          "statement": "取满支撑 $R=I_3$。对 $d,x\\in\\mathbb F_2^3$、严格上三角的二元矩阵 $Q'$ 与二元向量 $c$，令 $b_{Q',c,d}(x)=2^{-3/2}(-1)^{d\\cdot x+x^TQ'x}i^{\\sum_j c_jx_j}$，其中 $d\\cdot x$ 与 $x^TQ'x$ 在 $\\mathbb F_2$ 中计算，$i$ 的指数取普通整数和。对归一化的 $\\psi$，令 $p_{Q',c}(d)=|\\sum_x\\overline{b_{Q',c,d}(x)}\\psi(x)|^2$，$q(d)=|\\sum_x b_{0,0,d}(x)\\,|\\psi(x)||^2$。猜想断言对每个归一化态都有 $\\min_{Q',c}H(p_{Q',c})\\ge H(q)$，其中 $H(r)=-\\sum r\\log r$（自然对数，$0\\log0=0$）。将比特串按 $000,\\dots,111$ 排序（下标 $4x_0+2x_1+x_2$），取 $\\psi=\\frac1{\\sqrt8}(1,0,2,-1,1,0,0,1)$（已归一化）。则 $q=\\frac1{16}(9,1,1,1,1,1,1,1)$，$p_{0,0}=\\frac14(1,1,0,0,0,1,0,1)$，故 $H(p_{0,0})=\\log4<\\log16-\\frac98\\log3=H(q)$。因此该猜想的不等式不成立。",
+          "title": "香农分支定界猜想的显式三量子比特反例",
+          "value": "Tarabunga、Frau、Haug、Tirrito 和 Piroli 用分支定界的剪枝不等式来界定稳定子熵。该不等式把稳定子基下结果分布的熵，与把振幅换成其绝对值后所得分布的熵作比较。香农（$\\alpha=1$）版本若成立，将给出方便的剪枝判据，因此其真伪很重要。\n\n证明是用 Walsh 变换直接计算。对 $\\psi$，变换（至归一化因子）为 $(4,4,0,0,0,4,0,-4)$，由此得到支撑在四个点上的分布 $p$。对 $|\\psi|$，变换为 $(6,2,-2,2,2,2,-2,-2)$，由此得到 $q$。因 $65536>19683$，差值 $H(q)-H(p)=\\frac18\\log(2^{16}/3^9)$ 为正。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "quote_1: bytes 3619..3910 sha256 96ef417fc5b6fabcaba4a8e24a859fd52ed62f8ef51264ebee181feaaff8ae8e; quote_2: bytes 1851..1894 sha256 b86201b8ff6e77806c0f18766e66a5351b5239fd86955afbd51b84be0111405d; quote_3: bytes 2555..2618 sha256 6ec0ae21c2a8dae98bdb0f51eb9b12bed169d92a22a919ad82607dd97337037f",
+        "path": "README.md",
+        "prior_credit": "{\"authors\": [{\"affiliation\": \"ChronoAI Pte Ltd, Singapore\", \"name\": \"Haobo Ma\"}, {\"affiliation\": \"National University of Singapore; ChronoAI Pte Ltd, Singapore\", \"name\": \"Wenlin Zhang\"}], \"concept_doi\": \"10.5281/zenodo.23903315\", \"current_version\": 1, \"doi\": \"10.5281/zenodo.23903316\", \"license\": \"CC-BY-4.0\", \"source\": {\"bytes\": 15714, \"sha256\": \"a7d626b93c374df5fcaa0e8cfd7fc25a3838ae2c65fa582b912e79e439b8649c\", \"url\": \"/api/v1/collected-papers/tarabunga-frau-haug-tirrito-piroli-2025-shannon-branch-bound/files/source?version=1\"}, \"work\": \"tarabunga-frau-haug-tirrito-piroli-2025-shannon-branch-bound\"}",
+        "revision": "b30d73e11dd7a3f0519d205a2e3950522d7518d7",
+        "sha256": "775fbe0b5356c744882cf7b1369c1351214f0279810cd98acd3c984ec1884555"
+      },
+      "state": "preparing",
+      "target_digest": "7552d35da0a5b5c3e3abee97c1aaefacd7c51eddd924659e8236bcdfe7d8e0af"
+    }
+  }
 }
