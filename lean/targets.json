@@ -24,6 +24,30 @@
           "value": "Tarabunga、Frau、Haug、Tirrito 和 Piroli 用分支定界的剪枝不等式来界定稳定子熵。该不等式把稳定子基下结果分布的熵，与把振幅换成其绝对值后所得分布的熵作比较。香农（$\\alpha=1$）版本若成立，将给出方便的剪枝判据，因此其真伪很重要。\n\n证明是用 Walsh 变换直接计算。对 $\\psi$，变换（至归一化因子）为 $(4,4,0,0,0,4,0,-4)$，由此得到支撑在四个点上的分布 $p$。对 $|\\psi|$，变换为 $(6,2,-2,2,2,2,-2,-2)$，由此得到 $q$。因 $65536>19683$，差值 $H(q)-H(p)=\\frac18\\log(2^{16}/3^9)$ 为正。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero amplitudes occur at three strings; $0\\log0=0$. The gap $H(q)-H(p)=\\frac18\\log(2^{16}/3^9)>0$ is strict.",
+        "correspondence": {
+          "conclusion": "$q=\\frac1{16}(9,1,1,1,1,1,1,1)$, $p=\\frac14(1,1,0,0,0,1,0,1)$, and consequently the conjectured inequality $\\min_{Q',c}H(p_{Q',c,R})\\ge H(q_R)$ is false (here $H(p)=\\log4<\\log16-\\frac98\\log3=H(q)$). The Lean statement additionally records that $\\psi$ is normalized (needed for the conjecture's hypothesis).",
+          "correspondence": "basisVec encodes Eq. (basis) exactly: the 2^{-N/2} prefactor, binary d·x + x^T Q' x through sgnF, and an integer-sum exponent of i. pFull conjugates b and qFull uses b_{0,0,d}|ψ(x)|, as in the source. idx3 = 4x0+2x1+x2 gives the order 000,…,111, and the listed q=(9,1,…,1)/16 and p=(1,1,0,0,0,1,0,1)/4 agree with the Walsh vectors (6,2,…)/8 and (4,4,0,0,0,4,0,-4)/8 after squaring. The negated statement `∀ ψ normalized, ∀ Q strictly upper, ∀ c, H(q) ≤ H(p_{Q,c})` is exactly Eq. (conjecture), min_{Q',c} H(p) ≥ H(q_R), at R=I_3. That is the setting the theorem refutes.",
+          "definitions": "Full support ($R=I_N$, $k=N$). For $d,x\\in\\mathbb F_2^N$, strictly upper-triangular binary $Q'$ and binary $c$, the stabilizer basis vector is $b_{Q',c,d}(x)=2^{-N/2}(-1)^{d\\cdot x+x^TQ'x}i^{\\sum_j c_jx_j}$, where $d\\cdot x$ and $x^TQ'x$ are computed in $\\mathbb F_2$ and the exponent of $i$ is the ordinary integer sum. For a normalized amplitude vector $\\psi$, the overlap distribution is $p_{Q',c}(d)=|\\sum_x\\overline{b_{Q',c,d}(x)}\\psi(x)|^2$ and the comparison distribution is $q(d)=|\\sum_x b_{0,0,d}(x)|\\psi(x)||^2$. Shannon entropy $H(r)=-\\sum r\\log r$ with natural log and $0\\log 0=0$. The conjecture (eq:conjecture) at $R=I_3$ says $\\min_{Q',c}H(p_{Q',c})\\ge H(q)$ for every normalized state. Computational order $000,\\dots,111$: the string $x_0x_1x_2$ has index $4x_0+2x_1+x_2$.",
+          "hypotheses": "None beyond the definitions: the witness is explicit; $R=I_3$, $Q'=0$, $c=0$.",
+          "reviewer": "site-review-NH8p7q-lkoAzMh8IRsdnn0W8HtPFf1NAd78HmOyHd0c",
+          "scope": "Original curated target direct-0f42dff8cbc86dc8a2c5cab5 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Take full support $R=I_3$. For $d,x\\in\\mathbb F_2^3$, strictly upper-triangular binary $Q'$ and binary $c$, let $b_{Q',c,d}(x)=2^{-3/2}(-1)^{d\\cdot x+x^TQ'x}i^{\\sum_j c_jx_j}$, where $d\\cdot x$ and $x^TQ'x$ are computed in $\\mathbb F_2$ and the exponent of $i$ is the ordinary integer sum. For a normalized $\\psi$ put $p_{Q',c}(d)=|\\sum_x\\overline{b_{Q',c,d}(x)}\\psi(x)|^2$ and $q(d)=|\\sum_x b_{0,0,d}(x)\\,|\\psi(x)||^2$. The conjecture asserts $\\min_{Q',c}H(p_{Q',c})\\ge H(q)$ for every normalized state, with $H(r)=-\\sum r\\log r$ (natural log, $0\\log0=0$). Order strings as $000,\\dots,111$ (index $4x_0+2x_1+x_2$) and let $\\psi=\\frac1{\\sqrt8}(1,0,2,-1,1,0,0,1)$, which is normalized. Then $q=\\frac1{16}(9,1,1,1,1,1,1,1)$ and $p_{0,0}=\\frac14(1,1,0,0,0,1,0,1)$, so $H(p_{0,0})=\\log4<\\log16-\\frac98\\log3=H(q)$. Hence the conjectured inequality is false."
+        },
+        "dependencies": "Direct computation of the Walsh transforms $W(1,0,2,-1,1,0,0,1)^T=(4,4,0,0,0,4,0,-4)^T$ and $W(1,0,2,1,1,0,0,1)^T=(6,2,-2,2,2,2,-2,-2)^T$, and $65536>19683$.",
+        "domains": "$\\psi:\\mathbb F_2^3\\to\\mathbb C$ (the witness is real); $d,x\\in\\mathbb F_2^3$; $Q'$ a $3\\times3$ strictly upper-triangular matrix over $\\mathbb F_2$; $c\\in\\mathbb F_2^3$.",
+        "evidence": {
+          "audit_sha256": "99d243921bb7aee2dc14fac20dedbe8ac7dc522899c1e558da4968ecc5eb24e4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b10dfa0ccd82fb08c812a4c936dd58b8c53af824a65d79bfbdc5c45f2e02b0e4"
+        },
+        "nonvacuity": "The witness is explicit, normalized (squares sum to 8, divided by 8), and $Q'=0$ is strictly upper triangular; the refutation is a concrete existential.",
+        "preparer": "site-publication-b30d73e11dd7a3f0519d205a2e3950522d7518d7",
+        "reviewer": "site-review-NH8p7q-lkoAzMh8IRsdnn0W8HtPFf1NAd78HmOyHd0c",
+        "source_sha256": "775fbe0b5356c744882cf7b1369c1351214f0279810cd98acd3c984ec1884555",
+        "target_digest": "7552d35da0a5b5c3e3abee97c1aaefacd7c51eddd924659e8236bcdfe7d8e0af"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "b30d73e11dd7a3f0519d205a2e3950522d7518d7",
         "sha256": "775fbe0b5356c744882cf7b1369c1351214f0279810cd98acd3c984ec1884555"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7552d35da0a5b5c3e3abee97c1aaefacd7c51eddd924659e8236bcdfe7d8e0af"
     }
   }
